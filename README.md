@@ -1,4 +1,4 @@
-# 🎤 Speech-to-Text API
+# 🎤 Speech-to-Text API: turn recordings into searchable, speaker-labelled transcripts
 
 <p>
   <img src="https://github.com/yagmurtncr/Speech-to-Text-Api/actions/workflows/ci.yml/badge.svg" alt="CI" />
@@ -18,7 +18,23 @@ An advanced speech-analysis platform that converts audio to text with three diff
 engines, performs speaker diarization and emotion analysis, and persists results through a
 Kafka → MongoDB + Elasticsearch pipeline.
 
+**English** · [Türkçe](README.tr.md)
+
+## What is this?
+
+Meetings, interviews and calls are hard to search once they are recorded. Upload a recording and this service writes down what was said, **who** said it, **how** they sounded and a short summary, then stores everything so it can be searched later. It is built like a real production system: jobs are queued, processed in the background and saved to two databases.
+
+- **Three speech engines in one API:** pick WhisperX, WhisperX + NeMo or NVIDIA Parakeet per request.
+- **Who said what:** speakers are separated and labelled, and can be renamed afterwards.
+- **More than words:** each segment gets one of 6 emotions, and the whole recording gets a summary.
+- **One command to start:** Docker Compose brings up Kafka, MongoDB and Elasticsearch.
+
+![From a recording to a searchable transcript](docs/images/how_it_works_en.svg)
+
 ## 🏗️ Architecture
+
+<details>
+<summary>Detailed architecture</summary>
 
 ```mermaid
 flowchart TD
@@ -43,6 +59,8 @@ flowchart TD
     Mongo & ES --> API
     API -->|"structured JSON"| Client
 ```
+
+</details>
 
 ## ✨ Features
 
